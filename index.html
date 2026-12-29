@@ -39,7 +39,7 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;p
 #rodada{display:flex;gap:10px;justify-content:center;padding:14px}
 #rodada img{width:34px;height:34px;opacity:.25;transform:scale(.8);transition:.25s}#rodada img.ok{opacity:1;transform:none}#rodada img.ruim{filter:grayscale(1)}
 #itens{list-style:none;margin:0;padding:0 14px}
-#itens li{padding:14px 6px 18px}.linha{display:flex;gap:14px;align-items:center}#itens .grande{min-height:54px;font-size:17px;margin-top:12px}.como{display:block;margin:4px auto -8px;min-height:44px;padding:0 14px;color:var(--fundo);font-weight:600;font-size:15px}
+#itens li{padding:14px 6px 18px}.so{text-align:center;color:var(--meio);font-size:15px;margin:10px 0 -2px}.linha{cursor:pointer;display:flex;gap:14px;align-items:center}#itens .grande{min-height:54px;font-size:17px;margin-top:12px}.como{display:block;margin:4px auto -8px;min-height:44px;padding:0 14px;color:var(--fundo);font-weight:600;font-size:15px}
 .icone{width:64px;height:64px;border-radius:15px;flex:none;background:var(--nevoa);object-fit:cover}
 .nome{flex:1}.nome b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}.nome span{display:block;color:var(--meio);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pilha{display:flex;align-items:center;flex:none}.pilha img{width:28px;height:28px;border:2px solid #fff;box-sizing:content-box;margin-left:-11px}.pilha i{font-style:normal;font-size:14px;font-weight:600;color:var(--meio);margin-left:5px}
@@ -59,13 +59,10 @@ button,input,select{font:inherit;color:inherit}button{border:0;background:none;p
 #qr{width:210px;margin:4px auto 0}#qr svg{display:block;width:100%;height:auto}
 #paises{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 4px}
 #paises button{width:46px;height:46px;border-radius:50%}#paises img{width:46px;height:46px}#paises [aria-pressed=true]{outline:4px solid var(--coral);outline-offset:2px}
-#mundo{min-height:44px;color:var(--fundo);font-weight:650;margin-top:8px}
 
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:88%;border-radius:30px 30px 0 0;color:var(--tinta);background:#fff;overflow:auto}
 dialog::backdrop{background:#0a1236a8}dialog[open]{animation:sobe .28s cubic-bezier(.2,.8,.2,1)}@keyframes sobe{from{transform:translateY(60%)}}
-dialog>div{padding:26px 22px calc(var(--pe) + 22px)}dialog h2{font-size:21px;line-height:1.2;margin-bottom:14px}dialog ol{margin:0;padding:0;list-style:none;counter-reset:p}
-dialog li{counter-increment:p;display:flex;gap:14px;padding:9px 0}dialog li::before{content:counter(p);width:32px;height:32px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
-dialog p{color:var(--meio);font-size:15px;margin:12px 0 4px}
+dialog>div{padding:26px 22px calc(var(--pe) + 22px)}dialog h2{font-size:21px;line-height:1.2;margin-bottom:4px}#s-corpo{margin:10px 0}.par{display:flex;align-items:center;gap:12px;padding:8px 0}.par .icone{width:52px;height:52px;border-radius:12px}.par b{flex:1;line-height:1.25}.par .nome span{white-space:normal;line-height:1.3;margin-top:2px}.mini{background:var(--coral);color:var(--tinta);font-weight:700;font-size:16px;text-decoration:none;border-radius:14px;min-height:46px;padding:0 16px;display:grid;place-items:center;flex:none}.tit{font-weight:700;margin:14px 0 2px}#sug{padding:0 20px}#itens .ops{background:var(--nevoa);border-radius:20px;padding:6px 14px;margin-top:8px}a.como{display:grid;place-items:center;text-decoration:none}#a-par{width:100%;min-height:60px;border-radius:19px;background:var(--coral);color:var(--tinta);font-weight:700;font-size:18px;margin:10px 0 0;text-align:center}dialog p{color:var(--meio);font-size:15px;margin:12px 0 4px}
 #instalar{position:fixed;z-index:5;left:14px;right:14px;top:calc(var(--topo) + 12px);max-width:492px;margin:auto;background:#fff;border-radius:18px;padding:6px 6px 6px 18px;display:flex;align-items:center;font-size:15px;font-weight:600}
 #instalar button{width:44px;height:44px;display:grid;place-items:center;flex:none}#instalar span{flex:1}
 @media(min-width:700px){body{background:var(--fundo)}.tela{inset:24px 0;border-radius:38px}#inicio{background:var(--azul)}dialog{margin-bottom:24px}}
@@ -82,6 +79,7 @@ dialog p{color:var(--meio);font-size:15px;margin:12px 0 4px}
 <div class="barra"><button class="volta" data-volta aria-label="Voltar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><form class="campo" data-busca><input type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" maxlength="300" required aria-label="Nome do app"><button aria-label="Buscar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button></form></div>
 <div id="rodada" aria-hidden="true"></div>
 <p id="aviso" role="status"></p>
+<div id="sug"></div>
 <ul id="itens"></ul>
 <div class="escolha" id="caixa-pais"><span id="txt-pais">Buscar em outro país</span><select id="pais" aria-label="Buscar em outro país"><option value="">Escolha o país</option></select></div>
 </main>
@@ -95,10 +93,10 @@ dialog p{color:var(--meio);font-size:15px;margin:12px 0 4px}
 <a class="grande baixar" id="baixar" target="_blank" rel="noopener noreferrer"></a>
 <p class="nota" id="a-conta"></p>
 <a class="grande site" id="site" target="_blank" rel="noopener noreferrer"></a>
+<button class="como" id="a-par"></button>
 <div id="paises" role="group" aria-label="Países onde o app aparece"></div>
-<button id="mundo"></button>
 </div></main>
-<dialog id="folha"><div><h2 id="s-tit"></h2><ol id="s-passos"></ol><p id="s-obs"></p><button class="grande site" id="s-fim">Entendi</button></div></dialog>
+<dialog id="folha"><div><h2 id="s-tit"></h2><p id="s-obs" role="status"></p><div id="s-corpo"></div><button class="grande site" id="s-fim">Fechar</button></div></dialog>
 <div id="instalar" hidden><span></span><button aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <script>//---------------------------------------------------------------------
 //
@@ -2412,42 +2410,46 @@ for(const c of ordem)$("pais").add(new Option(pais(c),c));
 
 // ---------- busca da Apple: cerca de 20 consultas por minuto ----------
 const DIA=864e5,espera=ms=>new Promise(r=>setTimeout(r,ms));let n=0,fila=Promise.resolve();
-const guardado=new Map(le("buscas",[]).filter(x=>Array.isArray(x)&&Date.now()-x[1].h<DIA));
+const guardado=new Map(le("buscas2",[]).filter(x=>Array.isArray(x)&&Date.now()-x[1].h<DIA));
 const recentes=()=>le("horas",[]).filter(h=>Date.now()-h<61000);
-const enxuga=a=>Object.fromEntries(["trackId","trackName","sellerName","price","formattedPrice","currency","artworkUrl100","sellerUrl"].map(k=>[k,a[k]]));
+const enxuga=a=>Object.fromEntries(["trackId","trackName","sellerName","price","formattedPrice","currency","artworkUrl100","sellerUrl","primaryGenreId"].map(k=>[k,a[k]]));
 // A Apple aceita cerca de 20 consultas por minuto. "vale" diz se a busca ainda interessa.
 const vez=(vale,teto)=>{const p=fila.then(async()=>{let h;while((h=recentes()).length>=teto){if(!vale())return false;segura(Math.ceil((61000-(Date.now()-h[0]))/1000));await espera(300);}
   if(!vale())return false;grava("horas",[...h,Date.now()]);await espera(60);return true;});fila=p.catch(()=>{});return p;};
 const segura=s=>{if(!$("lista").hidden&&!$("itens").children.length)$("aviso").textContent=`Muitas buscas seguidas. Continuo em ${s} s.`;};
 const pede=(caminho,q)=>new Promise((ok,nao)=>{const f="_apple"+(++n),e=el("script"),fim=(fn,v)=>{clearTimeout(t);e.remove();window[f]=()=>{};fn(v);},t=setTimeout(()=>fim(nao,new Error("tempo")),8000);
   window[f]=d=>fim(ok,d);e.onerror=()=>fim(nao,new Error("rede"));e.src=`https://itunes.apple.com/${caminho}?${q}&callback=${f}`;document.head.append(e);});
+// a busca devolve "results"; a lista dos mais baixados devolve "feed"
+const arruma=d=>{if(Array.isArray(d?.results))return d.results.filter(a=>Number.isSafeInteger(a.trackId)&&a.trackName).map(enxuga);
+  if(d?.feed)return [].concat(d.feed.entry||[]).map(e=>({trackId:+e?.id?.attributes?.["im:id"],trackName:e?.["im:name"]?.label,artworkUrl100:e?.["im:image"]?.at(-1)?.label,cat:e?.category?.attributes?.label})).filter(a=>Number.isSafeInteger(a.trackId)&&a.trackName);
+  throw new Error("resposta");};
 async function apple(caminho,params,vale=()=>true,teto=19){const q=new URLSearchParams(params)+"",k=caminho+q;if(guardado.has(k))return guardado.get(k).r;let d;
   for(let t=0;;t++){if(!await vez(vale,teto))throw new Error("cancelada");try{d=await pede(caminho,q);break;}catch(e){if(t)throw e;await espera(900);}}
-  if(!Array.isArray(d?.results))throw new Error("resposta");const r=d.results.filter(a=>Number.isSafeInteger(a.trackId)&&a.trackName).map(enxuga);
-  guardado.set(k,{r,h:Date.now()});while(guardado.size>60)guardado.delete(guardado.keys().next().value);grava("buscas",[...guardado]);return r;}
+  const r=arruma(d);
+  guardado.set(k,{r,h:Date.now()});while(guardado.size>60)guardado.delete(guardado.keys().next().value);grava("buscas2",[...guardado]);return r;}
 
 // ---------- telas ----------
 let atual=null,busca=0,ultima=null;
 function tela(id,novo){for(const t of ["inicio","lista","app"]){$(t).hidden=t!==id;$(t).classList.toggle("entra",t===id&&novo);}
   document.querySelector("[name=theme-color]").content=id==="lista"?"#ffffff":"#1740ff";if(novo){$(id).scrollTop=0;history.pushState({t:id},"");}gira();}
 history.replaceState({t:"inicio"},"");
-addEventListener("popstate",e=>{$("folha").close();let t=e.state?.t||"inicio";if(t==="app"&&!atual||t==="lista"&&!ultima)t="inicio";if(t!=="app"&&atual)atual.parar=true;tela(t);});
+addEventListener("popstate",e=>{$("folha").close();let t=e.state?.t||"inicio";if(t==="app"&&!atual||t==="lista"&&!ultima)t="inicio";tela(t);});
 document.querySelectorAll("[data-volta]").forEach(b=>b.onclick=()=>history.back());
 document.querySelectorAll("[data-busca]").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim();if(v){document.activeElement?.blur();procura(v);}});
 
-function dicas(){const r=le("recentes",[]).filter(x=>typeof x==="string"),l=[...new Set([...r,"Tide","LINE","Cash App","PayPay"])].slice(0,6);
-  $("dicas").replaceChildren(...l.map(t=>{const b=el("button");b.textContent=t;b.onclick=()=>procura(t);return b;}));}
+function dicas(){const chip=(t,f)=>{const b=el("button");b.textContent=t;b.onclick=f;return b;};
+  $("dicas").replaceChildren(...["libra","dolar","receber","empresa","tv"].map(g=>chip(GRUPOS[g][0],()=>folhaDe(g))),...le("recentes",[]).filter(x=>typeof x==="string").map(t=>chip(t,()=>procura(t))));}
 
 const limpo=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const capa=u=>/^https:\/\/[a-z0-9.-]+\.mzstatic\.com\//.test(u||"")?u.replace(/\/100x100bb\./,"/256x256bb."):"";
 function poeCapa(im,a){const u=capa(a.artworkUrl100);if(im.dataset.u===u)return;im.dataset.u=u;if(u)im.src=u;else im.removeAttribute("src");}
 async function procura(texto,so){
-  if(atual)atual.parar=true;const eu=++busca,link=texto.match(/(?:apps|itunes)\.apple\.com\/(?:([a-z]{2})\/)?.*?id(\d+)/i),lc=link?.[1]?.toLowerCase();
+  const eu=++busca,link=texto.match(/(?:apps|itunes)\.apple\.com\/(?:([a-z]{2})\/)?.*?id(\d+)/i),lc=link?.[1]?.toLowerCase();
   const onde=so?[so]:[...new Set([lc,...INICIO].filter(c=>BANDEIRAS[c]))];
   ultima={texto,so};document.querySelectorAll("[data-busca] input").forEach(i=>i.value=texto);
   if(!link){grava("recentes",[texto,...le("recentes",[]).filter(x=>x!==texto)].slice(0,4));dicas();}
   $("pais").value=so||"";$("txt-pais").textContent="Buscar em outro país";
-  $("itens").replaceChildren();$("aviso").textContent=so?"Buscando em "+pais(so)+"…":"Buscando…";$("caixa-pais").hidden=true;
+  const pd=pedido(limpo(texto));$("sug").replaceChildren(...(pd?[Object.assign(el("p","tit"),{textContent:GRUPOS[pd][0]}),opcoes(pd)]:[]));$("itens").replaceChildren();$("aviso").textContent=so?"Buscando em "+pais(so)+"…":"Buscando…";$("caixa-pais").hidden=true;
   $("rodada").hidden=false;$("rodada").replaceChildren(...onde.map(c=>{const i=el("img","bola");i.src=bandeira(c);i.alt="";i.id="r-"+c;return i;}));
   if($("lista").hidden)tela("lista",true);else $("lista").scrollTop=0;
   const apps=new Map(),ruins=new Set(),vale=()=>eu===busca,t=limpo(texto);
@@ -2465,9 +2467,9 @@ async function procura(texto,so){
     if(semBr.length){try{const r=await apple("lookup",{id:semBr.map(x=>x.id).join(","),country:"br",entity:"software"},vale);for(const x of semBr){const a=r.find(a=>a.trackId===x.id);if(a)x.em.br=a;else x.nao.add("br");}}catch{if(vale())ruins.add("br");}}
     return l;};
   // quem já está na tela não troca de lugar; só um nome idêntico entra no topo
-  const desenha=l=>{const lugar=new Map([...$("itens").children].map((e,i)=>[+e.dataset.id,i])),topo=$("lista").scrollTop<40;
+  const desenha=l=>{let jaOps=!!pedido(t);const lugar=new Map([...$("itens").children].map((e,i)=>[+e.dataset.id,i])),topo=$("lista").scrollTop<40;
     const v=x=>lugar.has(x.id)?lugar.get(x.id):topo&&limpo(x.app.trackName)===t?-1:999;const fica=[...lugar.keys()].map(id=>apps.get(id));
-    $("itens").replaceChildren(...[...new Set([...fica,...l])].sort((a,b)=>v(a)-v(b)).map(x=>item(x,so)));};
+    $("itens").replaceChildren(...[...new Set([...fica,...l])].sort((a,b)=>v(a)-v(b)).map((x,i)=>{const op=!jaOps&&i<3&&!x.em.br&&!!grupo(x);if(op)jaOps=true;return item(x,op);}));};
   const primeira=onde.slice(0,3),resto=onde.slice(3);
   let l=await leva(primeira);if(!vale())return;
   if(l.length){desenha(l);$("aviso").textContent="";}
@@ -2476,53 +2478,78 @@ async function procura(texto,so){
   $("aviso").textContent=ruins.size>=onde.length?"A Apple não respondeu. Tente de novo em um minuto.":!l.length?"Não achei. Tente outro nome ou escolha o país.":ruins.size?"Sem resposta: "+[...ruins].map(pais).join(", ")+".":"";
   if(link&&l.length&&!$("lista").hidden)abre(l[0]);
 }
-function item(x,so){const li=el("li"),b=el("div","linha"),im=el("img","icone"),d=el("div","nome"),h=el("b"),s=el("span"),p=el("div","pilha"),cs=Object.keys(x.em);
+function item(x,mostraOps){const li=el("li"),b=el("div","linha"),im=el("img","icone"),d=el("div","nome"),h=el("b"),s=el("span"),p=el("div","pilha"),cs=Object.keys(x.em);
   li.dataset.id=x.id;im.alt="";im.loading="lazy";poeCapa(im,x.app);h.textContent=x.app.trackName;s.textContent=x.app.sellerName||"";d.append(h,s);
   for(const c of cs.slice(0,3)){const f=el("img","bola");f.src=bandeira(c);f.alt=pais(c);p.append(f);}if(cs.length>3){const m=el("i");m.textContent="+"+(cs.length-3);p.append(m);}
-  b.append(im,d,p);li.append(b,...acao(x,so));return li;}
+  b.append(im,d,p);b.onclick=()=>abre(x);li.append(b,...acao(x,mostraOps));return li;}
 $("pais").onchange=e=>{if(e.target.value&&ultima)procura(ultima.texto,e.target.value);};
 
 // ---------- o app ----------
 const naPlay=(a,c)=>"https://play.google.com/store/search?"+new URLSearchParams({q:a.trackName,c:"apps",gl:c.toUpperCase(),hl:"pt-BR"});
 const naApple=(x,c)=>`https://apps.apple.com/${c}/app/id${x.id}`;
 const sitio=x=>Object.values(x.em).map(siteDe).find(Boolean);
-// um botão que já faz o melhor possível: loja do Brasil, senão site oficial
-function acao(x,so){
-  const bt=(t,cl,url)=>{const e=el(url?"a":"button","grande "+cl);e.textContent=t;if(url){e.href=url;e.target="_blank";e.rel="noopener noreferrer";}else e.onclick=()=>abre(x,so);return e;};
-  if(x.em.br)return [celular?bt(android?"Ver na Play Store":livre(x.em.br)?"Baixar":"Baixar por "+(x.em.br.formattedPrice||"pago"),"baixar",android?naPlay(x.em.br,"br"):naApple(x,"br")):bt("Baixar","baixar")];
-  const s=sitio(x);if(!s)return [bt("Como baixar","site")];
-  const c=el("button","como");c.textContent="Como baixar";c.onclick=()=>abre(x,so);return [bt("Abrir o site oficial","site",s),c];}
+const fora=android?"Não está na App Store do Brasil.":"Não baixa no Brasil.";
+const menor=(t,f)=>{const link=typeof f==="string",e=el(link?"a":"button","como");e.textContent=t;if(link){e.href=f;e.target="_blank";e.rel="noopener noreferrer";}else e.onclick=f;return e;};
+
+// Opções conferidas em 29/12/2026: estão na loja do Brasil e o site oficial atende quem mora aqui.
+const APPS={wise:[612261027,"Wise","https://wise.com/br/"],nomad:[1485257309,"Nomad","https://www.nomadglobal.com"],revolut:[932493382,"Revolut","https://www.revolut.com/pt-BR/"],pluto:[751712884,"Pluto TV","https://pluto.tv/br/"],sbt:[6471898041,"+SBT","https://mais.sbt.com.br/"]};
+const GRUPOS={
+  libra:["Conta em libras",[["wise","Dados em libra para receber"]]],
+  dolar:["Conta em dólar e euro",[["wise","Dados em dólar e euro para receber"],["nomad","Saldo em dólar e em euro"]]],
+  receber:["Receber de fora",[["wise","Receba em libra, euro e dólar"]]],
+  empresa:["Empresa no Reino Unido",[["wise","Pode aceitar dono que mora fora. A Wise analisa cada caso."]]],
+  conta:["Conta internacional",[["wise","Dados em libra, euro e dólar"],["nomad","Saldo em dólar e em euro"],["revolut","Conta digital, atende o Brasil"]]],
+  tv:["TV grátis",[["pluto","Canais ao vivo e filmes"],["sbt","Programas do SBT"]]]};
+let conferidos=null;
+const noBrasil=()=>conferidos??=apple("lookup",{id:Object.values(APPS).map(a=>a[0]).join(","),country:"br",entity:"software"}).then(r=>r.length?new Map(r.map(a=>[a.trackId,a])):null).catch(()=>{conferidos=null;return null;});
+function opcoes(g){const cx=el("div","ops");
+  for(const [k,oque] of GRUPOS[g][1]){const [id,nome]=APPS[k],d=el("div","par"),im=el("img","icone"),t=el("div","nome"),b=el("b"),s=el("span"),l=el(celular?"a":"button","mini");
+    im.alt="";b.textContent=nome;s.textContent=oque;t.append(b,s);l.textContent=android?"Ver":"Baixar";l.setAttribute("aria-label",l.textContent+" "+nome);
+    const x={id,app:{trackId:id,trackName:nome,sellerUrl:APPS[k][2],price:0},em:{},nao:new Set(),falha:new Set()};x.em.br=x.app;
+    if(celular){l.href=android?naPlay(x.app,"br"):naApple(x,"br");l.target="_blank";l.rel="noopener noreferrer";}else l.onclick=()=>{$("folha").close();abre(x);};
+    d.append(im,t,l);cx.append(d);
+    noBrasil().then(m=>{if(!m)return;const a=m.get(id);if(!a)return d.remove();x.app=x.em.br=a;poeCapa(im,a);});}
+  return cx;}
+function grupo(x){const n=limpo(x.app.trackName+" "+(x.app.sellerName||"")),g=x.app.primaryGenreId;
+  if(g===6015||g===6000&&/\bbank/.test(n)){if(/business|empres|merchant|geschaft|tide platform/.test(n))return x.em.gb?"empresa":"";return /bank|money|pay|cash|zelle|venmo|chime|monzo|account|wallet|transfer|remit/.test(n)?"conta":"";}
+  return g===6016&&/\btv\b|iplayer|\bitv|channel|stream|hulu|peacock|tubi|movie/.test(n)?"tv":"";}
+const pedido=t=>/libra|gbp/.test(t)?"libra":/\b(euros?|dolar(es)?|usd|eur)\b/.test(t)?"dolar":/receber|exterior/.test(t)?"receber":/^tv( gratis)?$/.test(t)?"tv":"";
+let par=0;
+function folhaDe(g){par++;$("s-tit").textContent=GRUPOS[g][0];$("s-obs").textContent="Baixam no Brasil.";$("s-corpo").replaceChildren(opcoes(g));$("folha").showModal();}
+async function parecidos(x){const g=grupo(x);if(g)return folhaDe(g);const eu=++par;$("s-tit").textContent="Baixam no Brasil";$("s-obs").textContent="Buscando…";$("s-corpo").replaceChildren();$("folha").showModal();
+  try{const r=(await apple(`br/rss/topfreeapplications/limit=15/genre=${+x.app.primaryGenreId}/json`,{})).filter(a=>a.trackId!==x.id).slice(0,10);if(eu!==par)return;
+    $("s-obs").textContent=r.length?`Os mais baixados em ${r[0].cat||"mesma categoria"}. Veja se algum serve.`:"Não achei opção no Brasil.";
+    $("s-corpo").replaceChildren(...r.map(a=>{const d=el("div","par"),im=el("img","icone"),t=el("div","nome"),b=el("b"),l=el("a","mini");im.alt="";poeCapa(im,a);b.textContent=a.trackName;t.append(b);l.textContent=android?"Ver":"Baixar";l.setAttribute("aria-label",l.textContent+" "+a.trackName);l.href=android?naPlay(a,"br"):`https://apps.apple.com/br/app/id${a.trackId}`;l.target="_blank";l.rel="noopener noreferrer";d.append(im,t,l);return d;}));
+  }catch{if(eu===par)$("s-obs").textContent="A Apple não respondeu. Tente de novo em um minuto.";}}
+// baixa no Brasil: botão direto. Não baixa: diz isso e mostra o que serve aqui.
+function acao(x,mostraOps){
+  const bt=(t,cl,f)=>{const link=typeof f==="string",e=el(link?"a":"button","grande "+cl);e.textContent=t;if(link){e.href=f;e.target="_blank";e.rel="noopener noreferrer";}else e.onclick=f;return e;};
+  if(x.em.br)return [bt(android?"Ver na Play Store":livre(x.em.br)?"Baixar":"Baixar por "+(x.em.br.formattedPrice||"pago"),"baixar",!celular?()=>abre(x):android?naPlay(x.em.br,"br"):naApple(x,"br"))];
+  const s=sitio(x),l=[],g=grupo(x),aviso=el("p","so");aviso.textContent=x.nao.has("br")?fora:"Não consegui conferir a loja do Brasil.";l.push(aviso);
+  if(g&&mostraOps){const t=el("p","tit");t.textContent="Estes baixam aqui";l.push(t,opcoes(g));}
+  else if(g||x.app.primaryGenreId)l.push(bt("Ver opção no Brasil","site",()=>parecidos(x)));
+  if(android)l.push(menor("Procurar na Play Store",naPlay(x.app,"br")));
+  if(s)l.push(menor("Abrir o site oficial",s));
+  return l;}
 const livre=a=>a.price===0;
 const siteDe=a=>{try{const u=new URL(a.sellerUrl);return /^https?:$/.test(u.protocol)?u.href:"";}catch{return "";}};
 const melhor=x=>["br","us","gb",...Object.keys(x.em)].find(c=>x.em[c]&&livre(x.em[c]))||Object.keys(x.em)[0];
-async function confere(x,cs){for(const c of cs){if(x.parar)return;
-  try{const a=(await apple("lookup",{id:x.id,country:c,entity:"software"},()=>!x.parar)).find(a=>a.trackId===x.id);x.falha.delete(c);if(a)x.em[c]=a;else x.nao.add(c);}catch{if(x.parar)return;x.falha.add(c);}
-  if(atual===x)mostra(x);}}
-const faltam=x=>CODIGOS.filter(c=>!x.em[c]&&!x.nao.has(c));
-function abre(x,c){if(atual)atual.parar=true;atual=x;x.parar=false;x.c=c||null;mostra(x);tela("app",true);$("a-nome").focus({preventScroll:true});}
+function abre(x){atual=x;x.c=null;mostra(x);tela("app",true);$("a-nome").focus({preventScroll:true});}
 function mostra(x){
   const c=x.c=x.c&&x.em[x.c]?x.c:melhor(x),a=x.em[c],url=naApple(x,c);
   poeCapa($("a-icone"),a);$("a-bola").src=bandeira(c);$("a-bola").alt=pais(c);$("a-nome").textContent=a.trackName;$("a-dono").textContent=a.sellerName||"";
   $("a-onde").textContent=pais(c)+", "+(livre(a)?"grátis":a.formattedPrice||"pago");
-  $("qr").hidden=celular;$("baixar").hidden=!celular;
-  if(android){$("baixar").textContent="Procurar na Play Store";$("baixar").href=naPlay(a,c);}
-  else{$("baixar").textContent="Baixar na App Store";$("baixar").href=url;}
+  const br=c==="br";$("qr").hidden=celular||!br;$("baixar").hidden=!celular||(!br&&!android);
+  if(android){$("baixar").textContent="Procurar na Play Store";$("baixar").href=naPlay(a,"br");}
+  else{$("baixar").textContent="Baixar";$("baixar").href=url;}
   if(!celular&&$("qr").dataset.u!==url){const q=qrcode(0,"M");q.addData(url);q.make();$("qr").innerHTML=q.createSvgTag({scalable:true,margin:1});$("qr").dataset.u=url;}
-  const nota=[];if(!celular)nota.push(document.createTextNode("Aponte a câmera do iPhone. "));
-  if(c!=="br"||android){const b=el("button");b.textContent=android?"E se não aparecer?":`Precisa de conta Apple: ${pais(c)}`;b.onclick=()=>ajuda(c,a);nota.push(b);}
-  $("a-conta").replaceChildren(...nota);
-  const s=siteDe(a)||sitio(x);$("site").hidden=!s;if(s){$("site").href=s;$("site").textContent=c==="br"?"Abrir o site":"Sem conta? Tente o site";}
+  $("a-conta").textContent=!br&&x.nao.has("br")?fora:br&&!celular?"Aponte a câmera do iPhone.":"";
+  $("a-par").hidden=br||!x.app.primaryGenreId;$("a-par").textContent="Ver opção no Brasil";$("a-par").onclick=()=>parecidos(x);
+  const s=siteDe(a)||sitio(x);$("site").hidden=!s;if(s){$("site").href=s;$("site").textContent=br?"Abrir o site":"Abrir o site oficial";}
   const cs=ordem.filter(k=>x.em[k]);
   if($("paises").dataset.k!==x.id+c+cs){$("paises").dataset.k=x.id+c+cs;$("paises").replaceChildren(...cs.map(k=>{const b=el("button"),i=el("img","bola");i.src=bandeira(k);i.alt=pais(k)+(livre(x.em[k])?"":", pago");b.title=i.alt;b.setAttribute("aria-pressed",k===c);b.append(i);b.onclick=()=>{x.c=k;mostra(x);};return b;}));}
-  const visto=cs.length+x.nao.size;$("mundo").hidden=visto===CODIGOS.length;$("mundo").textContent=x.roda?`Conferindo ${visto} de ${CODIGOS.length}. Parar`:"Ver em todos os países (10 min)";
+
 }
-$("mundo").onclick=async()=>{const x=atual;if(x.roda){x.parar=true;return;}x.roda=true;x.parar=false;mostra(x);await confere(x,faltam(x));x.roda=false;if(atual===x)mostra(x);};
-function ajuda(c,a){const p=pais(c);
-  const [t,l,o]=android
-    ?["Se não aparecer na Play Store",["Veja se o site oficial do app oferece o arquivo para Android.","Não baixe de sites que copiam apps."],"Para trocar o país da Play Store, o Google exige estar no país e ter um pagamento de lá."]
-    :["Conta Apple: "+p,["Na App Store, toque na sua foto e saia da conta. O iCloud não muda.",`Entre com uma conta Apple do país ${p}, ou crie uma nova.`,"Ao criar, escolha Nenhuma no pagamento.","Volte aqui e baixe. Depois, entre de novo na sua conta."],
-      "Use só dados seus e verdadeiros. Se Nenhuma não aparecer, a Apple está exigindo pagamento de lá."+(livre(a)?"":" Este app é pago nessa loja.")];
-  $("s-tit").textContent=t;$("s-passos").replaceChildren(...l.map(v=>{const i=el("li"),s=el("span");s.textContent=v;i.append(s);return i;}));$("s-obs").textContent=o;$("folha").showModal();}
 $("s-fim").onclick=()=>$("folha").close();$("folha").onclick=e=>{if(e.target===$("folha"))$("folha").close();};
 
 // ---------- globo de bandeiras ----------
